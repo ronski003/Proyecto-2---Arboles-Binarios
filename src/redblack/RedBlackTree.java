@@ -397,4 +397,301 @@ public class RedBlackTree {
     }
 
 
+
+    /**
+     * Busca un nodo mediante su clave.
+     *
+     * @param clave valor que se desea localizar
+     * @return nodo encontrado o NIL si no existe
+     */
+    private RedBlackNode findNode(int clave) {
+
+        RedBlackNode actual = raiz;
+
+        while (actual != NIL) {
+
+            if (clave == actual.clave) {
+                return actual;
+            }
+
+            if (clave < actual.clave) {
+                actual = actual.izquierdo;
+            } else {
+                actual = actual.derecho;
+            }
+        }
+
+        return NIL;
+    }
+
+
+    /**
+     * Localiza el nodo con la menor clave
+     * dentro de un subárbol no vacío.
+     *
+     * @param nodo raíz del subárbol
+     * @return nodo con la menor clave
+     * @throws IllegalArgumentException si el
+     *         subárbol está vacío
+     */
+    private RedBlackNode minimum(RedBlackNode nodo) {
+
+        if (nodo == NIL) {
+            throw new IllegalArgumentException(
+                "No existe mínimo en un subárbol vacío."
+            );
+        }
+
+        while (nodo.izquierdo != NIL) {
+            nodo = nodo.izquierdo;
+        }
+
+        return nodo;
+    }
+
+
+    /**
+     * Sustituye el subárbol cuya raíz es origen
+     * por el subárbol cuya raíz es reemplazo.
+     *
+     * Actualiza las referencias al padre, pero
+     * no reorganiza los hijos de reemplazo.
+     *
+     * @param origen nodo que será sustituido
+     * @param reemplazo nodo que ocupará su posición
+     */
+    private void transplant(RedBlackNode origen,RedBlackNode reemplazo) {
+
+        if (origen.padre == NIL) {
+            raiz = reemplazo;
+
+        } else if (origen == origen.padre.izquierdo) {
+            origen.padre.izquierdo = reemplazo;
+
+        } else {
+            origen.padre.derecho = reemplazo;
+        }
+
+        reemplazo.padre = origen.padre;
+    }
+
+
+    /**
+     * Elimina una clave del árbol Red-Black.
+     *
+     * Conserva la propiedad de búsqueda binaria
+     * y restaura las propiedades Red-Black cuando
+     * se retira un nodo negro de su posición.
+     *
+     * @param clave valor que se desea eliminar
+     * @return true si la clave fue eliminada;
+     *         false si no existe en el árbol
+     */
+    public boolean delete(int clave) {
+
+        // Localizar el nodo que se desea eliminar.
+        RedBlackNode objetivo = findNode(clave);
+
+        if (objetivo == NIL) {
+            return false;
+        }
+
+        RedBlackNode extraido = objetivo;
+        NodeColor colorOriginal = extraido.color;
+        RedBlackNode reemplazo;
+
+        // Caso 1: no existe hijo izquierdo real.
+        if (objetivo.izquierdo == NIL) {
+
+            reemplazo = objetivo.derecho;
+            transplant(objetivo, reemplazo);
+
+        // Caso 2: no existe hijo derecho real.
+        } else if (objetivo.derecho == NIL) {
+
+            reemplazo = objetivo.izquierdo;
+            transplant(objetivo, reemplazo);
+
+        // Caso 3: existen ambos hijos.
+        } else {
+
+            // Localizar el sucesor inorden.
+            extraido = minimum(objetivo.derecho);
+
+            colorOriginal = extraido.color;
+            reemplazo = extraido.derecho;
+
+            if (extraido.padre == objetivo) {
+
+                // El sucesor es hijo directo del objetivo.
+                reemplazo.padre = extraido;
+
+            } else {
+
+                // Retirar el sucesor de su posición original.
+                transplant(extraido, reemplazo);
+
+                // Transferir el subárbol derecho del objetivo.
+                extraido.derecho = objetivo.derecho;
+                extraido.derecho.padre = extraido;
+            }
+
+            // Colocar el sucesor en lugar del objetivo.
+            transplant(objetivo, extraido);
+
+            // Transferir el subárbol izquierdo.
+            extraido.izquierdo = objetivo.izquierdo;
+            extraido.izquierdo.padre = extraido;
+
+            // Conservar el color de la posición sustituida.
+            extraido.color = objetivo.color;
+        }
+
+        // Reparar el déficit negro cuando corresponda.
+        if (colorOriginal == NodeColor.BLACK) {
+            fixDelete(reemplazo);
+        }
+
+        return true;
+    }
+    
+
+    /**
+     * Restaura las propiedades Red-Black después
+     * de eliminar un nodo negro.
+     *
+     * Resuelve el déficit de altura negra mediante
+     * recoloreos y rotaciones.
+     *
+     * @param nodo reemplazo desde el cual comienza
+     *             la reparación; puede ser NIL
+     */
+    private void fixDelete(RedBlackNode nodo) {
+
+        while (nodo != raiz &&
+            nodo.color == NodeColor.BLACK) {
+
+            if (nodo == nodo.padre.izquierdo) {
+
+                // El nodo afectado está a la izquierda.
+                RedBlackNode hermano = nodo.padre.derecho;
+
+                if (hermano == NIL) {
+                    throw new IllegalStateException(
+                        "Estructura inválida: hermano NIL."
+                    );
+                }
+
+                // Caso 1: hermano rojo.
+                if (hermano.color == NodeColor.RED) {
+
+                    hermano.color = NodeColor.BLACK;
+                    nodo.padre.color = NodeColor.RED;
+
+                    rotateLeft(nodo.padre);
+
+                    hermano = nodo.padre.derecho;
+                }
+
+                // Caso 2: ambos hijos del hermano negros.
+                if (hermano.izquierdo.color == NodeColor.BLACK &&
+                    hermano.derecho.color == NodeColor.BLACK) {
+
+                    hermano.color = NodeColor.RED;
+                    nodo = nodo.padre;
+
+                } else {
+
+                    // Caso 3: hijo lejano negro.
+                    if (hermano.derecho.color == NodeColor.BLACK) {
+
+                        hermano.izquierdo.color = NodeColor.BLACK;
+                        hermano.color = NodeColor.RED;
+
+                        rotateRight(hermano);
+
+                        hermano = nodo.padre.derecho;
+                    }
+
+                    // Caso 4: hijo lejano rojo.
+                    hermano.color = nodo.padre.color;
+                    nodo.padre.color = NodeColor.BLACK;
+                    hermano.derecho.color = NodeColor.BLACK;
+
+                    rotateLeft(nodo.padre);
+
+                    nodo = raiz;
+                }
+
+            } else {
+
+                // El nodo afectado está a la derecha.
+                RedBlackNode hermano = nodo.padre.izquierdo;
+
+                if (hermano == NIL) {
+                    throw new IllegalStateException(
+                        "Estructura inválida: hermano NIL."
+                    );
+                }
+
+                // Caso 1: hermano rojo.
+                if (hermano.color == NodeColor.RED) {
+
+                    hermano.color = NodeColor.BLACK;
+                    nodo.padre.color = NodeColor.RED;
+
+                    rotateRight(nodo.padre);
+
+                    hermano = nodo.padre.izquierdo;
+                }
+
+                // Caso 2: ambos hijos del hermano negros.
+                if (hermano.izquierdo.color == NodeColor.BLACK &&
+                    hermano.derecho.color == NodeColor.BLACK) {
+
+                    hermano.color = NodeColor.RED;
+                    nodo = nodo.padre;
+
+                } else {
+
+                    // Caso 3: hijo lejano negro.
+                    if (hermano.izquierdo.color == NodeColor.BLACK) {
+
+                        hermano.derecho.color = NodeColor.BLACK;
+                        hermano.color = NodeColor.RED;
+
+                        rotateLeft(hermano);
+
+                        hermano = nodo.padre.izquierdo;
+                    }
+
+                    // Caso 4: hijo lejano rojo.
+                    hermano.color = nodo.padre.color;
+                    nodo.padre.color = NodeColor.BLACK;
+                    hermano.izquierdo.color = NodeColor.BLACK;
+
+                    rotateRight(nodo.padre);
+
+                    nodo = raiz;
+                }
+            }
+        }
+
+        nodo.color = NodeColor.BLACK;
+    }
+
+
+
+    /**
+     * Comprueba si una clave existe en el árbol.
+     *
+     * @param clave valor que se desea buscar
+     * @return true si existe; false en caso contrario
+     */
+    public boolean contains(int clave) {
+        return findNode(clave) != NIL;
+    }
+
+
+
 }
