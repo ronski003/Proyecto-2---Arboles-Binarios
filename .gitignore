@@ -1,0 +1,19 @@
+
+# Archivos compilados de Java
+*.class
+bin/
+out/
+target/
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Metadatos generados por Eclipse/JDT
+.classpath
+.project
+.settings/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
