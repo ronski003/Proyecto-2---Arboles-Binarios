@@ -24,6 +24,20 @@ public class RedBlackTreeTest {
         }
 
         System.out.println("Pruebas iniciales superadas");
+
+
+        probarInserciones("LL", 30, 20, 10);
+        probarInserciones("LR", 30, 10, 20);
+        probarInserciones("RR", 10, 20, 30);
+        probarInserciones("RL", 10, 30, 20);
+
+        probarInserciones("Tío rojo", 20, 10, 30, 5);
+
+        probarInserciones(
+            "Secuencia mixta",
+            40, 20, 60, 10, 30, 50, 70, 5, 15
+        );
+
     }
 
     /**
@@ -43,6 +57,7 @@ public class RedBlackTreeTest {
                     "Falló " + caso + " con clave " + clave
                 );
             }
+            arbol.validateInvariants();
         }
 
         if (arbol.isEmpty()) {
