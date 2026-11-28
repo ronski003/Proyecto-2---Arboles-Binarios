@@ -33,8 +33,7 @@ public class RedBlackTreeTest {
      * @param caso identificador del escenario
      * @param claves secuencia de inserción
      */
-    private static void probarInserciones(
-            String caso, int... claves) {
+    private static void probarInserciones(String caso, int... claves) {
 
         RedBlackTree arbol = new RedBlackTree();
 
