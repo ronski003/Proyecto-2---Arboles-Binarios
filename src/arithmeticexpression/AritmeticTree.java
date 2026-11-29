@@ -1,9 +1,9 @@
 package arithmeticexpression;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.Stack;
+
 /**
  * @author Montiel Montejano Francisco Javier, Ochoa Ventura Luis Roberto y Gutierrez Contreras Angel Uriel
  * AritmeticTree
@@ -11,7 +11,7 @@ import java.util.Queue;
 public class AritmeticTree {
     public NodoArit raiz;
     String expresion;
-    Deque <NodoArit> pilaParaPolaca=new ArrayDeque<>();
+    Stack <NodoArit> pilaParaPolaca=new Stack<>();
     public AritmeticTree(String valor) {
         this.raiz = null;
         this.expresion=valor;
@@ -22,8 +22,8 @@ public class AritmeticTree {
      */
     public void generarArbolCompleto(){
         String cadena="("+this.expresion+")";
-        Deque<NodoArit> pilaEnteros = new ArrayDeque<>();
-        Deque<Character> pilaOperadores = new ArrayDeque<>();
+        Stack<NodoArit> pilaEnteros = new Stack<>();
+        Stack<Character> pilaOperadores = new Stack<>();
         NodoArit aux;
         for(int i=0; i<cadena.length(); i++){
             if(cadena.charAt(i)=='('){
@@ -81,7 +81,7 @@ public class AritmeticTree {
      * @param pilaEnteros recibe la pila con los nodos con valor entero
      * @param pilaOperadores recibe la pila con los operadores como caracteres
      */
-    private void crearSubarbol(Deque<NodoArit> pilaEnteros, Deque<Character> pilaOperadores) {
+    private void crearSubarbol(Stack<NodoArit> pilaEnteros, Stack<Character> pilaOperadores) {
         NodoArit padreOperador= new NodoArit();
         NodoArit derecho = pilaEnteros.pop();
         NodoArit izquierdo =pilaEnteros.pop();
@@ -211,10 +211,10 @@ public class AritmeticTree {
         }
         pilaParaPolaca.clear();
         resolver(this.raiz);
-        Deque <Double> pilaCalculo = new ArrayDeque<>();
+        Stack <Double> pilaCalculo = new Stack<>();
         while(!pilaParaPolaca.isEmpty()){
 
-            String elemento = pilaParaPolaca.pollFirst().getValor();
+            String elemento = pilaParaPolaca.remove(0).getValor();//lo trata como cola
             if (esOperador(elemento)) {
                 if (pilaCalculo.size() < 2) {
                     System.out.println("Expresion invalida");
