@@ -22,7 +22,6 @@ public class AritmeticTree {
      */
     public void generarArbolCompleto(){
         String cadena="("+this.expresion+")";
-        boolean lologro=true;
         Deque<NodoArit> pilaEnteros = new ArrayDeque<>();
         Deque<Character> pilaOperadores = new ArrayDeque<>();
         NodoArit aux;
@@ -31,14 +30,14 @@ public class AritmeticTree {
                 pilaOperadores.push(cadena.charAt(i));
             }
             else if(Character.isDigit(cadena.charAt(i))){//isdigit verifica si el valor de el caracter es un valor e+numerico entero
-                int inicio = i; // Guarda donde empieza 
+                int inicio = i; 
                 while (i < cadena.length() && Character.isDigit(cadena.charAt(i))) {
                     i++;
                 }
 
                 String paranodo = cadena.substring(inicio, i);
     
-                i--; // compensar el i++ del for
+                i--; 
                 aux=new NodoArit();
                 aux.setValor(paranodo);
                 pilaEnteros.push(aux);
@@ -78,9 +77,9 @@ public class AritmeticTree {
     }
 
     /**
-     * Metodo auxiliar para crear cada seeccion del arbol
+     * Metodo auxiliar para crear cada seccion del arbol
      * @param pilaEnteros recibe la pila con los nodos con valor entero
-     * @param pilaOperadores recibe la pila con los operadores como Caracteres
+     * @param pilaOperadores recibe la pila con los operadores como caracteres
      */
     private void crearSubarbol(Deque<NodoArit> pilaEnteros, Deque<Character> pilaOperadores) {
         NodoArit padreOperador= new NodoArit();
@@ -107,7 +106,7 @@ public class AritmeticTree {
     /**
      * Metodo para saber la preferencia (jerarquia) de los operadores
      * @param valor recibe el valor de tipo caracter que va a evaluar su jerarquia
-     * @return retorna unnumero que indica la preferencia de la operacion
+     * @return retorna un número que indica la preferencia de la operacion
      */
     private int preferencia(char valor){
         switch(valor){
@@ -253,10 +252,10 @@ public class AritmeticTree {
 
     /**
      * Metodo que opera segun el operador que entro como paramtetro
-     * @param izquierdo recibe el valor izquuierdo del arbol
-     * @param derecho recbe el valor derecho del arbol
-     * @param operador recibe el operador que es pader de los dos anterores
-     * @return retorna el resultado de la operaccion
+     * @param izquierdo recibe el valor izquierdo del arbol
+     * @param derecho recibe el valor derecho del arbol
+     * @param operador recibe el operador que es padre de los dos anteriores
+     * @return retorna el resultado de la operacion
      */
     private static double operar(double izquierdo, double derecho, String operador) {
         switch (operador) {
@@ -307,8 +306,8 @@ public class AritmeticTree {
     }
 
     /**
-     * metodo para eplorar el arbol en inorden
-     * @param NodoArit recibe el nodo desde dond eexplorara el arbol
+     * metodo para explorar el arbol en inorden
+     * @param NodoArit recibe el nodo desde donde explorara el arbol
      */
     public void inorden(NodoArit NodoArit) {
         if (NodoArit == null) {
@@ -321,7 +320,7 @@ public class AritmeticTree {
 
     /**
      * metodo para explorar el arbol en posorden
-     * @param NodoArit recibe como paramtero el nodo desde donde comenzara a explorar
+     * @param NodoArit recibe como parametro el nodo desde donde comenzara a explorar
      */
     public void posorden(NodoArit NodoArit) {
         if (NodoArit == null) {
