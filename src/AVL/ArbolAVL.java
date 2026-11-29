@@ -52,7 +52,7 @@ public class ArbolAVL {
      * @param nodo el nodo en el que se va a empezar la revision, siempre es la raiz
      * @return regresa el nodo mas profundo que este desbalanceado
      */
-    public int altura(NodoAVL nodo) {
+    private int altura(NodoAVL nodo) {
         if (nodo == null) {
             return 0;
         }
@@ -233,7 +233,7 @@ public class ArbolAVL {
      * Se encarga de balancear el arbol haciendo las rotaciones correspondientes, aun si los nodos desbalanceados son la raiz o nodos intermedios
      * @param desbalanceado es el nodo desbalanceado a partir del cual se hacen las rotaciones
      */
-    public void Balancear(NodoAVL desbalanceado){
+    private  void Balancear(NodoAVL desbalanceado){
         while (desbalanceado != null) {
             if (raiz == desbalanceado) {
                 if (desbalanceado.profundidad == 2 && desbalanceado.Derecho.profundidad >= 0) {
