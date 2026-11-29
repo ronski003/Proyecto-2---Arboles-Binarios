@@ -9,8 +9,8 @@ public class NodoAVL {
 
     /**
      * Constructor de los nodos a utilizar en arbol AVL
-     * @param valor
-     * @param profundidad
+     * @param valor valor del nodo que se quiere construir
+     * @param profundidad factor de equilibrio de cada nodo
      */
     public NodoAVL(int valor, int profundidad) {
         this.valor = valor;
