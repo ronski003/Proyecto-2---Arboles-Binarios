@@ -17,6 +17,13 @@ public class RedBlackTree {
     private RedBlackNode raiz;
     private final RedBlackNode NIL;
 
+    /**
+     * Inicializa un árbol Red-Black vacío.
+     *
+     * Crea el centinela NIL de color negro,
+     * establece sus referencias internas y
+     * lo utiliza como raíz inicial.
+     */
     public RedBlackTree() {
 
         NIL = new RedBlackNode(0, NodeColor.BLACK);

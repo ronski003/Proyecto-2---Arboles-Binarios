@@ -1,9 +1,9 @@
 package redblack;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import javax.swing.*;
 
 /**
  * Ventana gráfica para visualizar un árbol Red-Black.
@@ -24,7 +24,7 @@ public class RedBlackVisualizer extends JFrame {
     public RedBlackVisualizer(RedBlackTree arbol) {
         super("Red-Black Tree Visualizer");
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(1000, 650);
         setLocationRelativeTo(null);
 

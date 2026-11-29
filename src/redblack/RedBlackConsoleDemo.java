@@ -5,92 +5,144 @@ import java.util.Scanner;
 import javax.swing.SwingUtilities;
 
 /**
- * Demostración interactiva de un árbol Red-Black.
- *
- * Permite insertar claves desde la consola y
- * observar su representación gráfica mediante Swing.
+ * Permite operar un árbol Red-Black desde la consola
+ * y visualizar sus cambios mediante una ventana Swing.
  */
 public class RedBlackConsoleDemo {
 
     /**
-     * Inicia la demostración interactiva.
+     * Ejecuta el módulo de forma independiente.
      *
      * @param args argumentos de línea de comandos
-     * @throws Exception si falla la inicialización
-     *         o actualización de la interfaz
+     * @throws Exception si falla una operación de Swing
      */
     public static void main(String[] args) throws Exception {
-
+        Scanner scanner = new Scanner(System.in);
         RedBlackTree arbol = new RedBlackTree();
+
+        run(scanner, arbol);
+    }
+
+    /**
+     * Ejecuta el módulo Red-Black utilizando el Scanner
+     * y el árbol proporcionados por el programa principal.
+     *
+     * El método no cierra el Scanner recibido.
+     *
+     * @param scanner entrada compartida con el menú principal
+     * @param arbol árbol Red-Black que se utilizará
+     * @throws Exception si falla una operación de Swing
+     */
+    public static void run(
+            Scanner scanner,
+            RedBlackTree arbol) throws Exception {
 
         RedBlackVisualizer[] ventana =
                 new RedBlackVisualizer[1];
 
-        // Crear la ventana en el hilo de Swing.
         SwingUtilities.invokeAndWait(() -> {
-
             ventana[0] = new RedBlackVisualizer(arbol);
             ventana[0].setVisible(true);
-
         });
 
-        Scanner scanner = new Scanner(System.in);
+        System.out.println("\n=== ÁRBOL RED-BLACK ===");
+        System.out.println("Comandos disponibles:");
+        System.out.println("  insert N  - Insertar clave");
+        System.out.println("  delete N  - Eliminar clave");
+        System.out.println("  volver    - Regresar al menú");
 
-        while (true) {
+        try {
+            while (true) {
 
-            System.out.print(
-                "\nComando (insert N / salir): "
-            );
+                // Si la ventana fue cerrada, termina el módulo.
+                if (!ventana[0].isDisplayable()) {
+                    break;
+                }
 
-            if (!scanner.hasNextLine()) {
-                break;
-            }
+                System.out.print("\nRed-Black> ");
 
-            String entrada = scanner.nextLine().trim();
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
 
-            if (entrada.equalsIgnoreCase("salir")) {
-                break;
-            }
+                String entrada = scanner.nextLine().trim();
 
-            String[] partes = entrada.split("\\s+");
+                if (entrada.equalsIgnoreCase("volver") ||
+                    entrada.equalsIgnoreCase("salir")) {
+                    break;
+                }
 
-            if (partes.length != 2 ||
-                !partes[0].equalsIgnoreCase("insert")) {
+                // La ventana pudo cerrarse mientras se
+                // esperaba una entrada de la consola.
+                if (!ventana[0].isDisplayable()) {
+                    break;
+                }
 
-                System.out.println("Comando inválido.");
-                continue;
-            }
+                String[] partes = entrada.split("\\s+");
 
-            try {
+                if (partes.length != 2) {
+                    System.out.println("Comando inválido.");
+                    continue;
+                }
 
-                int clave = Integer.parseInt(partes[1]);
+                String comando = partes[0];
+
+                if (!comando.equalsIgnoreCase("insert") &&
+                    !comando.equalsIgnoreCase("delete")) {
+
+                    System.out.println("Comando inválido.");
+                    continue;
+                }
+
+                int clave;
+
+                try {
+                    clave = Integer.parseInt(partes[1]);
+
+                } catch (NumberFormatException e) {
+                    System.out.println(
+                        "Introduce un número entero válido."
+                    );
+                    continue;
+                }
+
+                boolean eliminar =
+                    comando.equalsIgnoreCase("delete");
 
                 SwingUtilities.invokeAndWait(() -> {
 
-                    boolean insertado = arbol.insert(clave);
+                    boolean resultado;
 
-                    String mensaje = insertado
-                        ? "Insertado: " + clave
-                        : "Clave duplicada: " + clave;
+                    if (eliminar) {
+                        resultado = arbol.delete(clave);
+                    } else {
+                        resultado = arbol.insert(clave);
+                    }
+
+                    String mensaje;
+
+                    if (eliminar) {
+                        mensaje = resultado
+                            ? "Eliminado: " + clave
+                            : "No existe la clave: " + clave;
+                    } else {
+                        mensaje = resultado
+                            ? "Insertado: " + clave
+                            : "Clave duplicada: " + clave;
+                    }
 
                     ventana[0].refresh(mensaje);
-
                     System.out.println(mensaje);
-
                 });
-
-            } catch (NumberFormatException e) {
-
-                System.out.println(
-                    "Introduce un número entero válido."
-                );
             }
+
+        } finally {
+            // Cierra únicamente la ventana de este módulo.
+            SwingUtilities.invokeAndWait(() -> {
+                ventana[0].dispose();
+            });
         }
 
-        scanner.close();
-
-        SwingUtilities.invokeLater(() -> {
-            ventana[0].dispose();
-        });
+        // Regresa al método que llamó a run().
     }
 }
