@@ -73,6 +73,11 @@ public class AritmeticTree {
         }
     }
 
+    /**
+     * Metodo auxiliar para crear cada seeccion del arbol
+     * @param pilaEnteros recibe la pila con los nodos con valor entero
+     * @param pilaOperadores recibe la pila con los operadores
+     */
     private void crearSubarbol(Deque<NodoArit> pilaEnteros, Deque<Character> pilaOperadores) {
         NodoArit padreOperador= new NodoArit();
         NodoArit derecho = pilaEnteros.pop();
