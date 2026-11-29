@@ -33,11 +33,6 @@ public class NodoArit {
 
     public void setHijoder(NodoArit hijoDer) {
         this.hijoDer = hijoDer;
-    }
+    }  
+}
 
-    
-    
-    
-    
-}
-}
