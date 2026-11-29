@@ -5,25 +5,37 @@ import java.util.Queue;
 
 public class ArbolAVL {
 
-    public Nodo raiz;
+    public NodoAVL raiz;
 
+    /**
+     * Este es el constructor
+     */
     public ArbolAVL() {
         raiz = null;
     }
 
+    /**
+     * Este metodo es el que se llama para realizar la insercion y el balanceo del arbol con sus metodos correspondientes
+     * @param valor
+     */
     public void insertar(int valor) {
         raiz = insertarRec(raiz, valor);
         altura(raiz);
 
-        Nodo desbalanceado = buscarDesbalanceado(raiz);
+        NodoAVL desbalanceado = buscarDesbalanceado(raiz);
         Balancear(desbalanceado);
         
     }
     
-
-    private Nodo insertarRec(Nodo nodo, int valor) {
+    /**
+     * Este metodo es el que se encarga de insertar un nodo en el arbol, sin importarle si esta balanceado o no
+     * @param nodo
+     * @param valor
+     * @return
+     */
+    private NodoAVL insertarRec(NodoAVL nodo, int valor) {
         if (nodo == null) {
-            return new Nodo(valor, 0);
+            return new NodoAVL(valor, 0);
         }
 
         if (valor < nodo.valor) {
@@ -35,7 +47,12 @@ public class ArbolAVL {
         return nodo;
     }
 
-    public int altura(Nodo nodo) {
+    /**
+     * Le asigna a cada nodo su factor de equilibrio
+     * @param nodo
+     * @return
+     */
+    public int altura(NodoAVL nodo) {
         if (nodo == null) {
             return 0;
         }
@@ -58,11 +75,22 @@ public class ArbolAVL {
 
     }
 
-    public Nodo buscar(int valor) {
+    /**
+     * Es el metodo simplificado que se usa para buscar un dato
+     * @param valor
+     * @return
+     */
+    public NodoAVL buscar(int valor) {
         return buscarRec(raiz, valor);
     }
 
-    private Nodo buscarRec(Nodo nodo, int valor) {
+    /**
+     * Este metodo se encarga realmente de buscar algun dato
+     * @param nodo
+     * @param valor
+     * @return
+     */
+    private NodoAVL buscarRec(NodoAVL nodo, int valor) {
         if (nodo == null || nodo.valor == valor) {
             return nodo;
         }
@@ -74,8 +102,13 @@ public class ArbolAVL {
         }
     }
 
-    private Nodo buscarDesbalanceado(Nodo nodo) {
-        Nodo desbalanceado = null;
+    /**
+     * Se encarga de buscar cual es el nodo desbalanceado gracias a los factores de equilibrio, devuelve el ultimo desbalanceado.
+     * @param nodo
+     * @return
+     */
+    private NodoAVL buscarDesbalanceado(NodoAVL nodo) {
+        NodoAVL desbalanceado = null;
         if (nodo == null) {
             desbalanceado = null;
             return desbalanceado;
@@ -84,7 +117,7 @@ public class ArbolAVL {
             desbalanceado = nodo;
         }
 
-        Nodo aux;
+        NodoAVL aux;
         aux = buscarDesbalanceado(nodo.Derecho);
         if (aux != null) {
             desbalanceado = aux;
@@ -97,7 +130,13 @@ public class ArbolAVL {
 
     }
 
-    private Nodo buscarPadreDesbalanceado(Nodo nodo, int valor) {
+    /**
+     * Busca al nodo padre del nodo desbalanceado para actualizar las referencias a la hora de balancearlo
+     * @param nodo
+     * @param valor
+     * @return
+     */
+    private NodoAVL buscarPadreDesbalanceado(NodoAVL nodo, int valor) {
         if (nodo == null) {
             return null;
         }
@@ -112,14 +151,24 @@ public class ArbolAVL {
         }
     }
 
+    /**
+     * Metodo simplificado que se usa para eliminar algun valor
+     * @param valor
+     */
     public void eliminar(int valor) {
         raiz = eliminarRec(raiz, valor);
         altura(raiz);
-        Nodo desbalanceado = buscarDesbalanceado(raiz);
+        NodoAVL desbalanceado = buscarDesbalanceado(raiz);
        Balancear(desbalanceado);
     }
 
-    private Nodo eliminarRec(Nodo nodo, int valor) {
+    /**
+     * Es el encargado de las operaciones para eliminar algun valor
+     * @param nodo
+     * @param valor
+     * @return
+     */
+    private NodoAVL eliminarRec(NodoAVL nodo, int valor) {
         if (nodo == null) {
             return null;
         }
@@ -141,8 +190,13 @@ public class ArbolAVL {
         return nodo;
     }
 
-    private Nodo RotacionIzq(Nodo nodo) {
-        Nodo aux = null;
+    /**
+     * Hace la rotacion a la izquierda simple con el nodo que reciba como parametro
+     * @param nodo
+     * @return
+     */
+    private NodoAVL RotacionIzq(NodoAVL nodo) {
+        NodoAVL aux = null;
         aux = nodo;
         nodo = nodo.Derecho;
         aux.Derecho = nodo.Izquierdo;
@@ -150,23 +204,36 @@ public class ArbolAVL {
         return nodo;
     }
 
-    private Nodo RotacionDer(Nodo nodo) {
-        Nodo aux = null;
+    /**
+     * Hace la rotacion a la derecha simple con el nodo que reciba como parametro
+     * @param nodo
+     * @return
+     */
+    private NodoAVL RotacionDer(NodoAVL nodo) {
+        NodoAVL aux = null;
         aux = nodo;
         nodo = nodo.Izquierdo;
         aux.Izquierdo = nodo.Derecho;
         nodo.Derecho = aux;
         return nodo;
     }
-
-    private int valorMinimo(Nodo nodo) {
+    /**
+     * Busca el valor mas pequeño del arbol
+     * @param nodo
+     * @return
+     */
+    private int valorMinimo(NodoAVL nodo) {
         while (nodo.Izquierdo != null) {
             nodo = nodo.Izquierdo;
         }
         return nodo.valor;
     }
 
-    public void Balancear(Nodo desbalanceado){
+    /**
+     * Se encarga de balancear el arbol haciendo las rotaciones correspondientes, aun si los nodos desbalanceados son la raiz o nodos intermedios
+     * @param desbalanceado
+     */
+    public void Balancear(NodoAVL desbalanceado){
         while (desbalanceado != null) {
             if (raiz == desbalanceado) {
                 if (desbalanceado.profundidad == 2 && desbalanceado.Derecho.profundidad >= 0) {
@@ -183,8 +250,8 @@ public class ArbolAVL {
                 altura(raiz);
                 desbalanceado = buscarDesbalanceado(raiz);
             } else {
-                Nodo aux = desbalanceado;
-                Nodo padre = buscarPadreDesbalanceado(raiz, aux.valor);
+                NodoAVL aux = desbalanceado;
+                NodoAVL padre = buscarPadreDesbalanceado(raiz, aux.valor);
                 if (desbalanceado.profundidad == 2 && desbalanceado.Derecho.profundidad >= 0) {
                     aux = RotacionIzq(desbalanceado);
                 } else if (desbalanceado.profundidad == -2 && desbalanceado.Izquierdo.profundidad <= 0) {
@@ -207,13 +274,16 @@ public class ArbolAVL {
         }    
     }
 
+    /**
+     * Imprime el arbol correspondiente
+     */
     public void imprimirArbol() {
         if (raiz == null) {
             System.out.println("El arbol esta vacio.");
             return;
         }
 
-        Queue<Nodo> queue = new LinkedList<>();
+        Queue<NodoAVL> queue = new LinkedList<>();
         queue.add(raiz);
         int nivel = 0;
 
@@ -222,7 +292,7 @@ public class ArbolAVL {
             System.out.println("Nivel " + nivel + ":");
 
             while (nivelTamaño > 0) {
-                Nodo actual = queue.poll();
+                NodoAVL actual = queue.poll();
                 System.out.print("[" + actual.valor + "] ");
 
                 if (actual.Izquierdo != null) {
