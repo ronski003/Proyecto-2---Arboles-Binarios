@@ -11,11 +11,15 @@ import java.util.Queue;
 public class AritmeticTree {
     public NodoArit raiz;
     String expresion;
+    Deque <NodoArit> pilaParaPolaca=new ArrayDeque<>();
     public AritmeticTree(String valor) {
         this.raiz = null;
         this.expresion=valor;
     }
 
+    /**
+     * Metodo para crear el arbol de expresion aritmetica
+     */
     public void generarArbolCompleto(){
         String cadena="("+this.expresion+")";
         boolean lologro=true;
@@ -175,38 +179,68 @@ public class AritmeticTree {
         }
     }
 
-    public double resolver(NodoArit raiz){
-        if (raiz == null) {
+    public double resolverEcuacion(){
+        Deque <Double> pilaCalculo = new ArrayDeque<>();
+        while(!pilaParaPolaca.isEmpty()){
+
+            String elemento = pilaParaPolaca.pollFirst().getValor();
+            if (esOperador(elemento)) {
+                if (pilaCalculo.size() < 2) {
+                    System.out.println("Expresion invalida");
+                    return 0;
+                }
+                double derecha = pilaCalculo.pop();
+                double izquierda = pilaCalculo.pop();
+                double resultado = operar(izquierda, derecha, elemento);
+                if(resultado==-99999){
+                    System.out.println("no se puede continuar");
+                    break;
+                }
+                pilaCalculo.push(resultado);
+            }
+            else {
+                pilaCalculo.push(Double.parseDouble(elemento));
+
+            }
+        }
+        if (pilaCalculo.isEmpty()) {
             return 0;
         }
-        if (raiz.getHijoizq() == null && raiz.getHijoder() == null) {
-            return Double.parseDouble(raiz.getValor());
-        }
-        // Lado izquierdo
-        double izq = resolver((raiz.getHijoizq()));
-        // Lado derecho
-        double der = resolver(raiz.getHijoder());
+        return pilaCalculo.pop();
+    }
 
-        switch (raiz.getValor()) {
-            case "+":
-                return izq + der;
-            case "-":
-                return izq - der;
-            case "*":
-                return izq * der;
-            case "/":
-                if(der==0){
-                    System.out.println("division entre 0");
-                    return -1;
+    private static boolean esOperador(String elemento) {
+        return elemento.equals("+") || elemento.equals("-") || 
+               elemento.equals("*") || elemento.equals("/") || elemento.equals("^");
+    }
+
+    private static double operar(double izquierdo, double derecho, String operador) {
+        switch (operador) {
+            case "+": 
+                return izquierdo + derecho;
+            case "-": 
+                return izquierdo - derecho;
+            case "*": 
+                return izquierdo * derecho;
+            case "/": 
+                if (derecho == 0){
+                    System.out.println("Division entre cero");
+                    return -99999;
                 }
-                return izq / der;
-
+                return izquierdo / derecho;
             case "^":
-                return Math.pow(izq, der);
-            default:
-                return 0;
+                return Math.pow(izquierdo, derecho);
         }
+        return 0;
+    }
 
+    public void resolver(NodoArit raiz) {
+        if (raiz == null) {
+            return;
+        }
+        resolver(raiz.getHijoizq());
+        resolver(raiz.getHijoder());
+        pilaParaPolaca.add(raiz);
     }
 
 
