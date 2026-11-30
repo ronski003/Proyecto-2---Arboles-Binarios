@@ -24,7 +24,6 @@ public class ArbolAVL {
 
         NodoAVL desbalanceado = buscarDesbalanceado(raiz);
         Balancear(desbalanceado);
-        
     }
     
     /**
@@ -43,7 +42,6 @@ public class ArbolAVL {
         } else if (valor > nodo.valor) {
             nodo.Derecho = insertarRec(nodo.Derecho, valor);
         }
-
         return nodo;
     }
 

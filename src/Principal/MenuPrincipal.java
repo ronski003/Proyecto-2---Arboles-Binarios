@@ -8,6 +8,10 @@ import redblack.RedBlackTree;
 
 public class MenuPrincipal {
 
+    /**
+     * Este es el menu principal de el código, en este se cambia entre los menus de los arboles AVL, expresion aritmetica y Red-Black
+     * @param args
+     */
     public static void main(String[] args) {
         boolean exit = false;
         int opcion;
@@ -47,6 +51,10 @@ public class MenuPrincipal {
 
     }
 
+    /**
+     * Este es el menu principal para el árbol de expresion aritmetica
+     * @param lector Es el lector que se ocupa en la clase main para que no haya fallos.
+     */
     public static void menuExpresionAritmetica(Scanner lector) {
         boolean exit = false;
         System.out.println("Ingrese la expresion para crear el arbol:");
@@ -74,6 +82,10 @@ public class MenuPrincipal {
         } while (!exit);
     }
 
+    /**
+     * Este es el menu principal para el árbol AVL
+     * @param lector Es el lector que se ocupa en la clase main para que no haya fallos.
+     */
     public static void menuAVL(Scanner lector) {
         boolean exit = false;
         ArbolAVL arbolAVL = new ArbolAVL();
