@@ -61,6 +61,7 @@ public class MenuPrincipal {
         System.out.println("Ingrese la expresion para crear el arbol:");
         String operacion = lector.nextLine();
         AritmeticTree arbolEA = new AritmeticTree(operacion);
+        arbolEA.generarArbolCompleto();
         do {
             System.out.println("Ingrese que desea hacer:");
             System.out.println("1) Resolver expresion");
@@ -70,7 +71,7 @@ public class MenuPrincipal {
             lector.nextLine();
             switch (opcion) {
                 case 1 -> {
-                    arbolEA.generarArbolCompleto();
+                    System.out.println("Resultado: "+arbolEA.resolverEcuacion());
                 }
                 case 2 -> {
                     arbolEA.imprimirArbol();
