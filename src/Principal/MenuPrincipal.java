@@ -1,6 +1,7 @@
 package Principal;
 
 import AVL.ArbolAVL;
+import AVL.NodoAVL;
 import arithmeticexpression.AritmeticTree;
 import java.util.Scanner;
 import redblack.RedBlackConsoleDemo;
@@ -110,7 +111,13 @@ public class MenuPrincipal {
                     System.out.println("Ingrese el dato a buscar");
                     num = lector.nextInt();
                     lector.nextLine();
-                    arbolAVL.buscar(num);
+                    NodoAVL nodo=arbolAVL.buscar(num);
+                    if(nodo!=null){
+                        System.out.println("El dato se encuentra en el arbol");
+                    }
+                    else{
+                        System.out.println("El nodo no se encuentra en el arbol");
+                    }
                 }
                 case 3 -> {
                     System.out.println("Ingrese el dato a eliminar");
