@@ -1,12 +1,11 @@
-
 package redblack;
 
 import java.util.Scanner;
 import javax.swing.SwingUtilities;
 
 /**
- * Permite operar un árbol Red-Black desde la consola
- * y visualizar sus cambios mediante una ventana Swing.
+ * Permite operar un árbol Red-Black desde la consola y visualizar sus cambios
+ * mediante una ventana Swing.
  */
 public class RedBlackConsoleDemo {
 
@@ -24,8 +23,8 @@ public class RedBlackConsoleDemo {
     }
 
     /**
-     * Ejecuta el módulo Red-Black utilizando el Scanner
-     * y el árbol proporcionados por el programa principal.
+     * Ejecuta el módulo Red-Black utilizando el Scanner y el árbol
+     * proporcionados por el programa principal.
      *
      * El método no cierra el Scanner recibido.
      *
@@ -37,8 +36,8 @@ public class RedBlackConsoleDemo {
             Scanner scanner,
             RedBlackTree arbol) throws Exception {
 
-        RedBlackVisualizer[] ventana =
-                new RedBlackVisualizer[1];
+        RedBlackVisualizer[] ventana
+                = new RedBlackVisualizer[1];
 
         SwingUtilities.invokeAndWait(() -> {
             ventana[0] = new RedBlackVisualizer(arbol);
@@ -67,8 +66,8 @@ public class RedBlackConsoleDemo {
 
                 String entrada = scanner.nextLine().trim();
 
-                if (entrada.equalsIgnoreCase("volver") ||
-                    entrada.equalsIgnoreCase("salir")) {
+                if (entrada.equalsIgnoreCase("volver")
+                        || entrada.equalsIgnoreCase("salir")) {
                     break;
                 }
 
@@ -87,8 +86,8 @@ public class RedBlackConsoleDemo {
 
                 String comando = partes[0];
 
-                if (!comando.equalsIgnoreCase("insert") &&
-                    !comando.equalsIgnoreCase("delete")) {
+                if (!comando.equalsIgnoreCase("insert")
+                        && !comando.equalsIgnoreCase("delete")) {
 
                     System.out.println("Comando inválido.");
                     continue;
@@ -101,13 +100,13 @@ public class RedBlackConsoleDemo {
 
                 } catch (NumberFormatException e) {
                     System.out.println(
-                        "Introduce un número entero válido."
+                            "Introduce un número entero válido."
                     );
                     continue;
                 }
 
-                boolean eliminar =
-                    comando.equalsIgnoreCase("delete");
+                boolean eliminar
+                        = comando.equalsIgnoreCase("delete");
 
                 SwingUtilities.invokeAndWait(() -> {
 
@@ -123,12 +122,12 @@ public class RedBlackConsoleDemo {
 
                     if (eliminar) {
                         mensaje = resultado
-                            ? "Eliminado: " + clave
-                            : "No existe la clave: " + clave;
+                                ? "Eliminado: " + clave
+                                : "No existe la clave: " + clave;
                     } else {
                         mensaje = resultado
-                            ? "Insertado: " + clave
-                            : "Clave duplicada: " + clave;
+                                ? "Insertado: " + clave
+                                : "Clave duplicada: " + clave;
                     }
 
                     ventana[0].refresh(mensaje);
