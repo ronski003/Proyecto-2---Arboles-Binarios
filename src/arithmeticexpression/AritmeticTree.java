@@ -10,8 +10,8 @@ import java.util.Stack;
  */
 public class AritmeticTree {
     public NodoArit raiz;
-    String expresion;
-    Stack <NodoArit> pilaParaPolaca=new Stack<>();
+    public String expresion;
+    public Stack <NodoArit> pilaParaPolaca=new Stack<>();
     public AritmeticTree(String valor) {
         this.raiz = null;
         this.expresion=valor;
